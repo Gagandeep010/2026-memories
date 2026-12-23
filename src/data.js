@@ -177,7 +177,6 @@ export const notes = [
   ['More memories','There are still so many pages we have not written yet.']
 ];
 export const letter = [
-  export const letter = [
   '2026 khatam hone wala hai, toh socha tumhare liye kuch thoda alag banaya jaaye. ❤️',
 
   'Ek chhoti si jagah, jahan hum is saal ke kuch haseen pal sambhal ke rakh sakein — humari pictures, humari smiles, conversations, random si baatein aur woh saari chhoti-chhoti memories jo iss saal ko humara banati hain.',
@@ -191,7 +190,6 @@ export const letter = [
   'Aage bhi aise hi aur hasi, aur baatein, naye adventures aur bohot saari memories banani hain... saath mein.',
 
   "Here's to us, Gayu. ♡"
-];
 ];
 export const secretPins = ['2911'];
 export const secretHint = 'Think of three dates that belong to us: my birthday, your birthday, and our anniversary. Try combining the numbers.';

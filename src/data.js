@@ -177,19 +177,21 @@ export const notes = [
   ['More memories','There are still so many pages we have not written yet.']
 ];
 export const letter = [
-  '2026 khatam hone wala hai, toh socha tumhare liye kuch thoda alag banaya jaaye. ❤️'
+  export const letter = [
+  '2026 khatam hone wala hai, toh socha tumhare liye kuch thoda alag banaya jaaye. ❤️',
 
-'Ek chhoti si jagah, jahan hum is saal ke kuch haseen pal sambhal ke rakh sakein — humari pictures, humari smiles, conversations, random si baatein aur woh saari chhoti-chhoti memories jo iss saal ko humara banati hain.'
+  'Ek chhoti si jagah, jahan hum is saal ke kuch haseen pal sambhal ke rakh sakein — humari pictures, humari smiles, conversations, random si baatein aur woh saari chhoti-chhoti memories jo iss saal ko humara banati hain.',
 
-'Mujhe pata hai, har din perfect nahi tha. Kabhi hum busy rahe, kabhi chhoti-moti misunderstandings hui, aur kabhi cheezein waise nahi hui jaise hum chahte the. But phir bhi, main tumhare saath aur memories banana chahta hoon.'
+  'Mujhe pata hai, har din perfect nahi tha. Kabhi hum busy rahe, kabhi chhoti-moti misunderstandings hui, aur kabhi cheezein waise nahi hui jaise hum chahte the. But phir bhi, main tumhare saath aur memories banana chahta hoon.',
 
-'Bas itna chahta hoon ki jab bhi tum kabhi iss website ko dobara kholo, tumhare face pe ek smile aa jaaye. Aur ye saari pictures tumhe yaad dilayein ki kabhi-kabhi sabse ordinary moments hi sabse special ban jaate hain.'
+  'Bas itna chahta hoon ki jab bhi tum kabhi iss website ko dobara kholo, tumhare face pe ek smile aa jaaye. Aur ye saari pictures tumhe yaad dilayein ki kabhi-kabhi sabse ordinary moments hi sabse special ban jaate hain.',
 
-'Thank you, iss 2026 ka hissa hone ke liye. ❤️'
+  'Thank you, iss 2026 ka hissa hone ke liye. ❤️',
 
-'Aage bhi aise hi aur hasi, aur baatein, naye adventures aur bohot saari memories banani hain... saath mein.'
+  'Aage bhi aise hi aur hasi, aur baatein, naye adventures aur bohot saari memories banani hain... saath mein.',
 
-"Here's to us, Gayu. ♡ "
+  "Here's to us, Gayu. ♡"
+];
 ];
 export const secretPins = ['2911'];
 export const secretHint = 'Think of three dates that belong to us: my birthday, your birthday, and our anniversary. Try combining the numbers.';

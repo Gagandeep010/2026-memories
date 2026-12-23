@@ -189,7 +189,7 @@ export const letter = [
 
 'Aage bhi aise hi aur hasi, aur baatein, naye adventures aur bohot saari memories banani hain... saath mein.'
 
-'Here's to us, Gayu. ♡'
+"Here's to us, Gayu. ♡ "
 ];
 export const secretPins = ['2911'];
 export const secretHint = 'Think of three dates that belong to us: my birthday, your birthday, and our anniversary. Try combining the numbers.';

@@ -177,11 +177,19 @@ export const notes = [
   ['More memories','There are still so many pages we have not written yet.']
 ];
 export const letter = [
-  'As 2026 comes to an end, I wanted to make something a little different for you.',
-  'A small place where we could keep pieces of this year — the pictures, the smiles, the conversations, the random little things, and the memories that made this year ours.',
-  'Maybe not every day was perfect. We had busy days, our own little misunderstandings, and moments when things were not exactly how we wanted them to be. But I still want to keep making memories with you.',
-  'I hope that whenever you come back here, you find a reason to smile. I hope these little snapshots remind you that ordinary moments can become the ones we treasure most.',
-  'Thank you for being part of my 2026. Here is to more laughter, more conversations, more adventures, and many more pages together.'
+  '2026 khatam hone wala hai, toh socha tumhare liye kuch thoda alag banaya jaaye. ❤️',
+
+  'Ek chhoti si jagah, jahan hum is saal ke kuch haseen pal sambhal ke rakh sakein — humari pictures, humari smiles, conversations, random si baatein aur woh saari chhoti-chhoti memories jo iss saal ko humara banati hain.',
+
+  'Mujhe pata hai, har din perfect nahi tha. Kabhi hum busy rahe, kabhi chhoti-moti misunderstandings hui, aur kabhi cheezein waise nahi hui jaise hum chahte the. But phir bhi, main tumhare saath aur memories banana chahta hoon.',
+
+  'Bas itna chahta hoon ki jab bhi tum kabhi iss website ko dobara kholo, tumhare face pe ek smile aa jaaye. Aur ye saari pictures tumhe yaad dilayein ki kabhi-kabhi sabse ordinary moments hi sabse special ban jaate hain.',
+
+  'Thank you, iss 2026 ka hissa hone ke liye. ❤️',
+
+  'Aage bhi aise hi aur hasi, aur baatein, naye adventures aur bohot saari memories banani hain... saath mein.',
+
+  "Here's to us, Gayu. ♡"
 ];
 export const secretPins = ['2911'];
 export const secretHint = 'Think of three dates that belong to us: my birthday, your birthday, and our anniversary. Try combining the numbers.';

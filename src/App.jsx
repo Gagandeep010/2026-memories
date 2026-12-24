@@ -27,7 +27,11 @@ import {
   MailOpen,
   MoonStar,
   ArrowDown,
-  Play
+  Play,
+  Shuffle,
+  CalendarDays,
+  WandSparkles,
+  CheckCircle2
 } from 'lucide-react';
 
 import {
@@ -163,32 +167,77 @@ function PhotoModal({ index, setIndex, onClose }) {
 }
 
 function Memories({ onOpen }) {
+  const [month, setMonth] = useState('All');
+  const months = ['All', ...new Set(photos.map(p => p.date.split(' ')[0]))];
+  const visiblePhotos = month === 'All' ? photos : photos.filter(p => p.date.startsWith(month));
+
   return (
     <section className="section blush" id="memories">
-      <Title
-        eyebrow="real moments from our camera rolls"
-        title="Our year, in little frames ♡"
-        sub="I picked a few moments from the photos you shared. Tap any Polaroid to see it bigger."
-      />
-
-      <div className="photo-grid">
-        {photos.map((p, i) => (
-          <motion.button
-            key={p.src}
-            className={`polaroid p${i % 6}`}
-            onClick={() => onOpen(i)}
-            whileHover={{ y: -8, rotate: 0, scale: 1.025 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            <span className="tape" />
-            <img src={p.src} alt={p.title} loading="lazy" />
-            <span className="polaroid-date">{p.date}</span>
-            <strong>{p.title}</strong>
-          </motion.button>
-        ))}
+      <Title eyebrow="real moments from our camera rolls" title="Our year, in little frames ♡" sub="Every picture keeps a tiny piece of a day. Pick a month, then tap any Polaroid to step back into it." />
+      <div className="month-filters" aria-label="Filter memories by month">
+        {months.map(m => <button key={m} className={month === m ? 'month-chip active' : 'month-chip'} onClick={() => setMonth(m)}>{m === 'All' ? 'All little moments' : m}</button>)}
       </div>
+      <motion.div layout className="photo-grid">
+        <AnimatePresence mode="popLayout">
+          {visiblePhotos.map(p => {
+            const i = photos.indexOf(p);
+            return <motion.button layout key={p.src} className={`polaroid p${i%6}`} onClick={() => onOpen(i)} whileHover={{y:-8,rotate:0,scale:1.025}} whileTap={{scale:.97}} initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} exit={{opacity:0,scale:.9}}>
+              <span className="tape"/><img src={p.src} alt={p.title} loading="lazy"/><span className="polaroid-date">{p.date}</span><strong>{p.title}</strong>
+            </motion.button>;
+          })}
+        </AnimatePresence>
+      </motion.div>
+      <p className="filter-count">{visiblePhotos.length} little {visiblePhotos.length === 1 ? 'memory' : 'memories'} saved here ♡</p>
     </section>
   );
+}
+
+function MemoryPlayground({ onOpen }) {
+  const [picked, setPicked] = useState(null);
+  const [quiz, setQuiz] = useState(null);
+  const [answer, setAnswer] = useState('');
+  const [revealed, setRevealed] = useState(false);
+
+  const surprise = () => {
+    const index = Math.floor(Math.random() * photos.length);
+    setPicked(index);
+  };
+  const startQuiz = () => {
+    const index = Math.floor(Math.random() * photos.length);
+    const correct = photos[index].date;
+    const pool = [...new Set(photos.map(p => p.date))].filter(d => d !== correct);
+    const options = [correct, ...pool.sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5);
+    setQuiz({ index, correct, options });
+    setAnswer('');
+    setRevealed(false);
+  };
+
+  return <section className="section playground" id="play">
+    <Title eyebrow="a tiny game, just between us" title="Do you remember this day? ✨" sub="A little memory game. No scores to stress about — just a reason to look at these moments again." />
+    <div className="playground-grid">
+      <article className="play-card surprise-card">
+        <div className="play-icon"><Shuffle size={22}/></div>
+        <span className="eyebrow">memory roulette</span>
+        <h3>Pick a memory for us</h3>
+        <p>Let the scrapbook choose a random photo. Maybe it'll bring back a story.</p>
+        <button className="secondary-action" onClick={surprise}>Surprise me <Sparkles size={16}/></button>
+        {picked !== null && <motion.button className="surprise-result" onClick={() => onOpen(picked)} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}}>
+          <img src={photos[picked].src} alt={photos[picked].title}/><span><small>{photos[picked].date}</small><strong>{photos[picked].title}</strong><em>Tap to open this memory ↗</em></span>
+        </motion.button>}
+      </article>
+      <article className="play-card quiz-card">
+        <div className="play-icon"><CalendarDays size={22}/></div>
+        <span className="eyebrow">little memory quiz</span>
+        <h3>When was this one?</h3>
+        <p>Look at the photo and guess its date. Let's see how good our memory is.</p>
+        {!quiz ? <button className="secondary-action" onClick={startQuiz}>Let's play <WandSparkles size={16}/></button> : <div className="quiz-content">
+          <img className="quiz-photo" src={photos[quiz.index].src} alt="Guess the date of this memory"/>
+          <div className="quiz-options">{quiz.options.map(option => <button key={option} className={revealed && option === quiz.correct ? 'quiz-option correct' : answer === option ? 'quiz-option selected' : 'quiz-option'} onClick={() => {if(!revealed)setAnswer(option)}}>{option}</button>)}</div>
+          {!revealed ? <button className="secondary-action" disabled={!answer} onClick={() => setRevealed(true)}>Check my guess <CheckCircle2 size={16}/></button> : <div className="quiz-feedback">{answer === quiz.correct ? 'You remembered! ♡' : 'A little throwback clue ♡'} <strong>{quiz.correct}</strong><button onClick={startQuiz}>Play again</button></div>}
+        </div>}
+      </article>
+    </div>
+  </section>;
 }
 
 function VideoMemories() {
@@ -514,6 +563,7 @@ export default function App() {
         <div>
           <a href="#memories">Our photos</a>
           <a href="#moving">Videos</a>
+          <a href="#play">Play</a>
           <a href="#little">Little things</a>
           <a href="#letter">The letter</a>
           <a href="#secret">A secret</a>
@@ -542,6 +592,7 @@ export default function App() {
 
           <Memories onOpen={setPhoto} />
           <VideoMemories />
+          <MemoryPlayground onOpen={setPhoto} />
           <Notes />
           <Letter />
           <Secret />
@@ -562,4 +613,4 @@ export default function App() {
       )}
     </div>
   );
-}
+} 
